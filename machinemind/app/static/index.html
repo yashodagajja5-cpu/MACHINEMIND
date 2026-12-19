@@ -1,0 +1,547 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MACHINEMIND — Collective Repair Intelligence</title>
+<style>
+:root{
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:#e8f1f3;
+  background:#07191e;
+  --panel:#10272e;
+  --panel2:#142f37;
+  --line:#24434b;
+  --muted:#9ab0b5;
+  --accent:#42d6b0;
+  --accent-dark:#087e72;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#163b43 0,#07191e 55%);min-height:100vh}
+.wrap{max-width:1180px;margin:auto;padding:30px 22px 55px}
+header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
+.brand{font-size:25px;font-weight:900;letter-spacing:-1px}
+.brand span{color:var(--accent)}
+.pill{display:inline-block;border:1px solid #286052;background:#123b35;color:#75e6c8;padding:7px 12px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.6px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#123b43,#10272e 65%,#153c38);border:1px solid #28535a;border-radius:24px;padding:38px;margin-bottom:22px}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff12;border-radius:50%;right:-80px;top:-110px;box-shadow:0 0 0 35px #ffffff06,0 0 0 70px #ffffff04}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-1.8px;margin:17px 0 12px;max-width:720px}
+.hero p{color:#b7cbd0;max-width:690px;line-height:1.7;margin:0;font-size:15px}
+.hero-note{margin-top:22px;color:#75e6c8;font-size:12px;font-weight:700}
+.section-heading{display:flex;justify-content:space-between;align-items:center;margin:27px 2px 14px;gap:10px}
+.section-heading h2{font-size:17px;margin:0}
+.section-heading span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.card{background:linear-gradient(145deg,#122b32,#0e2229);border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:0 12px 30px #0002;min-width:0}
+.card-top{display:flex;align-items:center;gap:12px;margin-bottom:17px}
+.number{width:35px;height:35px;display:grid;place-items:center;border-radius:10px;background:#173e3c;color:var(--accent);font-weight:900;font-size:12px}
+h2{font-size:17px;margin:0}
+.description{font-size:12px;color:var(--muted);line-height:1.6;margin:-7px 0 14px}
+label{display:block;font-size:12px;font-weight:750;margin:14px 0 7px;color:#c0d0d3}
+input,textarea,select{width:100%;border:1px solid #31505a;border-radius:10px;padding:11px 12px;font:inherit;font-size:13px;background:#0a1d23;color:#e8f1f3;outline:none;transition:border .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #42d6b018}
+input::placeholder,textarea::placeholder{color:#6f898f}
+textarea{min-height:83px;resize:vertical;line-height:1.5}
+button{border:0;border-radius:10px;padding:12px 16px;background:var(--accent);color:#06241e;font:inherit;font-size:13px;font-weight:850;cursor:pointer;margin-top:15px;transition:transform .15s,filter .15s}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button:disabled{opacity:.55;cursor:wait;transform:none}
+button.secondary{background:#1c3941;color:#d6e7e9;border:1px solid #31515a}
+.status{font-size:12px;padding:11px 12px;border-radius:9px;background:#0a1d23;border:1px solid #24434b;margin-top:12px;color:#a9c0c5;line-height:1.5;overflow-wrap:anywhere}
+.status.success{color:#7be4bf;border-color:#286052;background:#102e2a}
+.status.error{color:#ffb1a6;border-color:#74413d;background:#301d20}
+.result{background:#0a1d23;border:1px solid #29454d;border-radius:11px;padding:13px;margin-top:10px;overflow-wrap:anywhere}
+.result strong{font-size:12px;color:var(--accent)}
+.result pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:12px;line-height:1.55;color:#c5d6d9;margin:9px 0 0}
+.warn{background:#30291b;border:1px solid #69552c;color:#e9cd8d;border-radius:10px;padding:12px;font-size:12px;line-height:1.6;margin-top:14px}
+.system-card{margin-top:19px}
+.system-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.system-item{background:#0a1d23;border:1px solid #24434b;border-radius:10px;padding:13px;min-width:0}
+.system-item small{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}
+.system-item strong{font-size:13px;overflow-wrap:anywhere}
+.dot{display:inline-block;width:7px;height:7px;background:var(--accent);border-radius:50%;margin-right:6px}
+.row{display:flex;align-items:center;gap:12px}
+footer{margin-top:25px;text-align:center;color:#799198;font-size:11px;line-height:1.7}
+@media(max-width:760px){
+ .grid{grid-template-columns:1fr}
+ header{align-items:flex-start;flex-direction:column}
+ .hero{padding:25px}
+ .system-grid{grid-template-columns:1fr}
+ .wrap{padding:20px 14px 40px}
+ .row{flex-wrap:wrap}
+}
+</style>
+</head>
+
+<body>
+<main class="wrap">
+
+<header>
+  <div class="brand">MACHINE<span>MIND</span></div>
+  <div class="pill">MVP · COLLECTIVE REPAIR INTELLIGENCE</div>
+</header>
+
+<section class="hero">
+  <div class="pill">INTELLIGENCE BUILT FROM EXPERIENCE</div>
+  <h1>Maintenance knowledge<br>that gets smarter together.</h1>
+  <p>Capture machine incidents, learn from your factory's private history, and discover explicitly approved lessons from other participating factories.</p>
+  <div class="hero-note">PRIVATE MEMORY &nbsp;·&nbsp; SHARED LEARNING &nbsp;·&nbsp; TECHNICIAN OVERSIGHT</div>
+</section>
+
+<div class="section-heading">
+  <h2>Maintenance intelligence workspace</h2>
+  <span>Four-step workflow</span>
+</div>
+
+<div class="grid">
+
+<section class="card">
+  <div class="card-top"><div class="number">01</div><h2>Report an incident</h2></div>
+  <p class="description">Capture an observation and retain it in the selected factory's private history.</p>
+
+  <label for="factory">Your factory</label>
+  <select id="factory">
+    <option value="factory_a">Factory A</option>
+    <option value="factory_b">Factory B</option>
+    <option value="Factory_Test_01">Factory Test 01</option>
+    <option value="Factory_Test_02">Factory Test 02</option>
+  </select>
+
+  <label for="machine">Machine category</label>
+  <input id="machine" value="Industrial air compressor">
+
+  <label for="model">Machine model (optional)</label>
+  <input id="model" placeholder="e.g. Demo model A-40">
+
+  <label for="symptoms">What was observed?</label>
+  <textarea id="symptoms" placeholder="Describe symptoms. Avoid confidential information."></textarea>
+
+  <label for="context">Operating context (optional)</label>
+  <textarea id="context" placeholder="General context only."></textarea>
+
+  <button id="create">Save incident →</button>
+  <div id="createMsg" class="status">Incident details are stored privately for the selected factory.</div>
+</section>
+
+<section class="card">
+  <div class="card-top"><div class="number">02</div><h2>Search past experience</h2></div>
+  <p class="description">Look for relevant private memories and approved collective knowledge.</p>
+
+  <label for="searchFactory">Search as</label>
+  <select id="searchFactory">
+    <option value="factory_a">Factory A</option>
+    <option value="factory_b">Factory B</option>
+    <option value="Factory_Test_01">Factory Test 01</option>
+    <option value="Factory_Test_02">Factory Test 02</option>
+  </select>
+
+  <label for="searchMachine">Machine category</label>
+  <input id="searchMachine" value="Industrial air compressor">
+
+  <label for="query">Describe the issue</label>
+  <textarea id="query" placeholder="Describe what you want to find in previous incidents."></textarea>
+
+  <button id="search">Find similar experience →</button>
+  <div id="results" style="margin-top:12px">
+    Search retrieves this factory's private memories and approved collective memories.
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-top"><div class="number">03</div><h2>Record the outcome</h2></div>
+  <p class="description">Record the reported result so future searches have useful historical context.</p>
+
+  <label for="incidentId">Incident ID</label>
+  <input id="incidentId" placeholder="Paste an incident ID">
+
+  <label for="outcome">Reported outcome</label>
+  <select id="outcome">
+    <option value="worked">Worked</option>
+    <option value="failed">Failed</option>
+    <option value="inconclusive">Inconclusive</option>
+  </select>
+
+  <label for="actions">Actions taken (summary)</label>
+  <textarea id="actions" placeholder="High-level summary recorded by a qualified technician."></textarea>
+
+  <label for="outcomeNotes">Outcome notes</label>
+  <textarea id="outcomeNotes" placeholder="Was the result verified?"></textarea>
+
+  <button id="saveOutcome">Save outcome →</button>
+  <div id="outcomeMsg" class="status">Outcomes are retained in the factory's private memory.</div>
+</section>
+
+<section class="card">
+  <div class="card-top"><div class="number">04</div><h2>Approve a case for sharing</h2></div>
+  <p class="description">Share only eligible, verified knowledge after human review and authorization.</p>
+
+  <p class="description">Only verified successful cases should be shared. Review the sanitized summary and obtain business authorization first.</p>
+
+  <label for="shareId">Incident ID</label>
+  <input id="shareId" placeholder="Paste an incident ID">
+
+  <label for="approver">Authorized approver</label>
+  <input id="approver" placeholder="Name or role (demo)">
+
+  <button id="share">Approve sanitized sharing →</button>
+  <div id="shareMsg" class="status">Nothing is shared automatically.</div>
+
+  <div class="warn">
+    <strong>Safety & privacy safeguard</strong><br>
+    Automatic text scrubbing is not a guarantee of anonymity. Do not enter personal, customer, confidential or sensitive operational information.
+  </div>
+</section>
+
+</div>
+
+<section class="card system-card">
+  <div class="row" style="justify-content:space-between">
+    <div class="card-top" style="margin:0"><div class="number">✓</div><h2>System status</h2></div>
+    <button class="secondary" id="refresh">↻ Refresh</button>
+  </div>
+  <div id="systemStatus" style="margin-top:14px">Checking services…</div>
+</section>
+
+<footer>
+  MACHINEMIND · Collective Repair Intelligence<br>
+  Decision-support prototype only. Follow equipment manuals and site safety procedures.
+  Qualified technicians must review all actions.
+</footer>
+
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+async function api(path, opts = {}) {
+  const response = await fetch(path, {
+    headers: {'Content-Type': 'application/json'},
+    ...opts
+  });
+
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error('The server returned an unreadable response.');
+  }
+
+  if (!response.ok) {
+    throw new Error(
+      typeof data.detail === 'string'
+        ? data.detail
+        : JSON.stringify(data.detail || data)
+    );
+  }
+
+  return data;
+}
+
+function msg(id, text, type = '') {
+  const el = $(id);
+  el.textContent = text;
+  el.className = 'status' + (type ? ' ' + type : '');
+}
+
+function loading(buttonId, active, label) {
+  const button = $(buttonId);
+
+  if (active) {
+    if (!button.disabled) {
+      button.dataset.originalText = button.textContent;
+    }
+    button.textContent = label;
+    button.disabled = true;
+  } else {
+    button.textContent = button.dataset.originalText || label;
+    button.disabled = false;
+  }
+}
+
+/*
+  Extract incident ID from common API response structures.
+  The exact POST response should still be checked in Swagger.
+*/
+function extractIncident(data) {
+  const incident =
+    data?.incident ||
+    (Array.isArray(data?.incidents) ? data.incidents[0] : null) ||
+    data?.data?.incident ||
+    data?.data ||
+    data;
+
+  const id =
+    data?.id ||
+    data?.incident_id ||
+    data?.incidentId ||
+    incident?.id ||
+    incident?.incident_id ||
+    incident?.incidentId;
+
+  return {
+    id,
+    incident,
+    hindsightRetained:
+      data?.hindsight_retained ??
+      incident?.hindsight_retained ??
+      'Not reported'
+  };
+}
+
+// 01. CREATE INCIDENT
+$('create').onclick = async () => {
+  loading('create', true, 'Saving incident…');
+
+  try {
+    const symptoms = $('symptoms').value.trim();
+
+    if (!symptoms) {
+      throw new Error('Please describe the observed symptoms.');
+    }
+
+    const data = await api('/api/incidents', {
+      method: 'POST',
+      body: JSON.stringify({
+        factory_id: $('factory').value,
+        machine_type: $('machine').value.trim(),
+        machine_model: $('model').value.trim(),
+        symptoms,
+        context: $('context').value.trim()
+      })
+    });
+
+    const result = extractIncident(data);
+
+    if (!result.id) {
+      msg(
+        'createMsg',
+        'Incident request completed, but the response did not contain an identifiable incident ID. Please check the POST /api/incidents response in Swagger.',
+        'error'
+      );
+      return;
+    }
+
+    $('incidentId').value = result.id;
+    $('shareId').value = result.id;
+
+    msg(
+      'createMsg',
+      `Incident saved. ID: ${result.id}. Hindsight retained: ${result.hindsightRetained}.`,
+      'success'
+    );
+
+  } catch (error) {
+    msg('createMsg', error.message, 'error');
+  } finally {
+    loading('create', false, 'Save incident →');
+  }
+};
+
+// 02. SEARCH MEMORY
+function displayMemory(container, heading, value) {
+  const section = document.createElement('div');
+  section.className = 'result';
+
+  const title = document.createElement('strong');
+  title.textContent = heading;
+
+  const content = document.createElement('pre');
+  content.textContent =
+    typeof value === 'string'
+      ? value
+      : JSON.stringify(value ?? [], null, 2);
+
+  section.append(title, content);
+  container.append(section);
+}
+
+$('search').onclick = async () => {
+  const container = $('results');
+
+  loading('search', true, 'Searching…');
+  container.textContent = 'Searching memories…';
+
+  try {
+    const query = $('query').value.trim();
+
+    if (!query) {
+      throw new Error('Please describe the issue you want to search.');
+    }
+
+    const data = await api('/api/search', {
+      method: 'POST',
+      body: JSON.stringify({
+        factory_id: $('searchFactory').value,
+        query
+      })
+    });
+
+    container.textContent = '';
+
+    displayMemory(
+      container,
+      'Private Hindsight memory',
+      data.private_memory
+    );
+
+    displayMemory(
+      container,
+      'Approved collective memory',
+      data.collective_memory
+    );
+
+    displayMemory(
+      container,
+      'Local incident records',
+      data.local_incidents
+    );
+
+    if (data.errors && data.errors.length) {
+      displayMemory(container, 'Search errors', data.errors);
+    }
+
+  } catch (error) {
+    container.textContent = error.message;
+  } finally {
+    loading('search', false, 'Find similar experience →');
+  }
+};
+
+// 03. SAVE OUTCOME
+$('saveOutcome').onclick = async () => {
+  loading('saveOutcome', true, 'Saving outcome…');
+
+  try {
+    const id = $('incidentId').value.trim();
+
+    if (!id) {
+      throw new Error('Please enter an Incident ID.');
+    }
+
+    const data = await api(
+      `/api/incidents/${encodeURIComponent(id)}/outcome`,
+      {
+        method: 'PATCH',
+        body: JSON.stringify({
+          outcome: $('outcome').value,
+          actions: $('actions').value.trim(),
+          notes: $('outcomeNotes').value.trim()
+        })
+      }
+    );
+
+    msg(
+      'outcomeMsg',
+      `Outcome saved. Hindsight retained: ${data.hindsight_retained ?? 'Not reported'}.`,
+      'success'
+    );
+
+  } catch (error) {
+    msg('outcomeMsg', error.message, 'error');
+  } finally {
+    loading('saveOutcome', false, 'Save outcome →');
+  }
+};
+
+// 04. APPROVE SHARING
+$('share').onclick = async () => {
+  loading('share', true, 'Submitting approval…');
+
+  try {
+    const id = $('shareId').value.trim();
+    const approver = $('approver').value.trim();
+
+    if (!id) {
+      throw new Error('Please enter an Incident ID.');
+    }
+
+    if (!approver) {
+      throw new Error('Please enter the authorized approver.');
+    }
+
+    const data = await api(
+      `/api/incidents/${encodeURIComponent(id)}/share`,
+      {
+        method: 'POST',
+        body: JSON.stringify({
+          approved: true,
+          approved_by: approver
+        })
+      }
+    );
+
+    msg(
+      'shareMsg',
+      `Sharing response received. Hindsight retained: ${data.hindsight_retained ?? 'Not reported'}. ${data.warning || ''}`,
+      'success'
+    );
+
+  } catch (error) {
+    msg('shareMsg', error.message, 'error');
+  } finally {
+    loading('share', false, 'Approve sanitized sharing →');
+  }
+};
+
+// SYSTEM STATUS
+async function status() {
+  const element = $('systemStatus');
+  element.textContent = 'Checking services…';
+
+  try {
+    const data = await api('/api/health');
+
+    element.innerHTML = '';
+
+    const grid = document.createElement('div');
+    grid.className = 'system-grid';
+
+    const values = [
+      ['Application', data.project || 'MACHINEMIND'],
+      ['API status', data.status || 'Unknown'],
+      [
+        'Hindsight',
+        data.hindsight_configured ? 'Configured' : 'Not configured'
+      ]
+    ];
+
+    values.forEach(([label, value]) => {
+      const item = document.createElement('div');
+      item.className = 'system-item';
+
+      const small = document.createElement('small');
+      small.textContent = label;
+
+      const strong = document.createElement('strong');
+      strong.textContent = value;
+
+      if (label === 'API status' && data.status === 'running') {
+        const dot = document.createElement('span');
+        dot.className = 'dot';
+        strong.prepend(dot);
+      }
+
+      item.append(small, strong);
+      grid.append(item);
+    });
+
+    element.append(grid);
+
+    const database = document.createElement('div');
+    database.className = 'status';
+    database.textContent =
+      `Database: ${data.database || 'Not reported'}`;
+
+    element.append(database);
+
+  } catch (error) {
+    element.textContent = `Status error: ${error.message}`;
+  }
+}
+
+$('refresh').onclick = status;
+status();
+</script>
+
+</body>
+</html>
